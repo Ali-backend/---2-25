@@ -16,16 +16,13 @@ def section(text):
     print(f"\n--- {text} ---")
 
 
-# ============================================================
-# ЗАДАНИЕ 1. Дробь (Fraction)
-# ============================================================
 class Fraction:
     def __init__(self, num, den=1):
         if den == 0:
             raise ValueError("Знаменатель не может быть равен 0")
-        if den < 0:                      # знак храним в числителе
+        if den < 0:
             num, den = -num, -den
-        g = math.gcd(num, den)           # автоматическое сокращение
+        g = math.gcd(num, den)
         self.num = num // g
         self.den = den // g
 
@@ -131,9 +128,6 @@ def task1():
         print(f"Ошибка: {e}")
 
 
-# ============================================================
-# ЗАДАНИЕ 2. Вектор в 3D (Vector3D)
-# ============================================================
 class Vector3D:
     def __init__(self, x, y, z):
         self.x, self.y, self.z = x, y, z
@@ -148,7 +142,7 @@ class Vector3D:
             return NotImplemented
         return Vector3D(self.x - other.x, self.y - other.y, self.z - other.z)
 
-    def __mul__(self, number):           # умножение на число
+    def __mul__(self, number):
         if not isinstance(number, (int, float)):
             return NotImplemented
         return Vector3D(self.x * number, self.y * number, self.z * number)
@@ -172,7 +166,7 @@ class Vector3D:
     def __repr__(self):
         return f"Vector3D({self.x}, {self.y}, {self.z})"
 
-    def __len__(self):                   # размерность
+    def __len__(self):
         return 3
 
     def length(self):
@@ -230,12 +224,9 @@ def task2():
         print(f"{v1} и {v2}: {answer}")
 
 
-# ============================================================
-# ЗАДАНИЕ 3. Многочлен (Polynomial)
-# ============================================================
 class Polynomial:
     def __init__(self, coeffs):
-        self.coeffs = list(coeffs) or [0]   # индекс = степень
+        self.coeffs = list(coeffs) or [0]
         self._trim()
 
     def _trim(self):
@@ -262,7 +253,7 @@ class Polynomial:
         return Polynomial([-c for c in self.coeffs])
 
     def __len__(self):
-        return len(self.coeffs)             # степень + 1
+        return len(self.coeffs)
 
     def __getitem__(self, i):
         if i < 0:
@@ -277,7 +268,7 @@ class Polynomial:
         self.coeffs[i] = value
         self._trim()
 
-    def __call__(self, x):                  # значение в точке
+    def __call__(self, x):
         return sum(c * x ** i for i, c in enumerate(self.coeffs))
 
     def __eq__(self, other):
@@ -348,9 +339,6 @@ def task3():
     print(f"x1 * x2 = {x1 * x2:g}, c/a = {c / a:g}")
 
 
-# ============================================================
-# ЗАДАНИЕ 4. Набор точек (Point, PointSet)
-# ============================================================
 class Point:
     def __init__(self, x, y):
         self.x, self.y = x, y
@@ -374,7 +362,7 @@ class Point:
     def __sub__(self, other):
         return Point(self.x - other.x, self.y - other.y)
 
-    def __abs__(self):                      # расстояние от начала координат
+    def __abs__(self):
         return math.hypot(self.x, self.y)
 
     def distance_to(self, other):
@@ -397,7 +385,7 @@ class PointSet:
     def __contains__(self, point):
         return point in self.points
 
-    def __add__(self, other):               # объединение без повторов
+    def __add__(self, other):
         result = PointSet(self.points)
         for p in other:
             if p not in result:
@@ -465,15 +453,11 @@ def task4():
     print(f"Прямоугольник: от {low} до {high}")
 
 
-# ============================================================
-# ЗАДАНИЕ 5. Время (Time)
-# ============================================================
 class Time:
     def __init__(self, hours=0, minutes=0, seconds=0):
         total = hours * 3600 + minutes * 60 + seconds
         if total < 0:
             raise ValueError("Время не может быть отрицательным")
-        # нормализация: 60 с -> 1 мин, 60 мин -> 1 ч
         self.hours, rest = divmod(total, 3600)
         self.minutes, self.seconds = divmod(rest, 60)
 
@@ -560,9 +544,6 @@ def task5():
         print(f"Ошибка: {e}")
 
 
-# ============================================================
-# ЗАДАНИЕ 6. Деньги (Money)
-# ============================================================
 class Money:
     def __init__(self, amount, currency="KGS"):
         self.amount = Decimal(str(amount))
@@ -660,7 +641,6 @@ def task6():
         total += cost
         print(f"{name:<10} {str(price):>12} x {count:<3} = {cost}")
     print(f"ИТОГО: {total}")
-    # курс взят условно, для примера
     print(f"В долларах (курс условный): {round(total.convert('0.0114', 'USD'), 2)}")
 
     section("Проверка ошибки")
@@ -670,9 +650,6 @@ def task6():
         print(f"Ошибка: {e}")
 
 
-# ============================================================
-# ЗАДАНИЕ 7. Числовой интервал (Interval)
-# ============================================================
 class Interval:
     def __init__(self, start, end):
         if start > end:
@@ -685,15 +662,15 @@ class Interval:
     def overlaps(self, other):
         return self.start <= other.end and other.start <= self.end
 
-    def __and__(self, other):               # пересечение
+    def __and__(self, other):
         if not self.overlaps(other):
             return None
         return Interval(max(self.start, other.start), min(self.end, other.end))
 
-    def __or__(self, other):                # минимальный охватывающий
+    def __or__(self, other):
         return Interval(min(self.start, other.start), max(self.end, other.end))
 
-    def __add__(self, number):              # сдвиг
+    def __add__(self, number):
         return Interval(self.start + number, self.end + number)
 
     def __len__(self):
@@ -754,12 +731,9 @@ def task7():
         print(f"Ошибка: {e}")
 
 
-# ============================================================
-# ЗАДАНИЕ 8. Стек (Stack)
-# ============================================================
 class Stack:
     def __init__(self, items=()):
-        self.items = list(items)            # вершина — конец списка
+        self.items = list(items)
 
     def push(self, item):
         self.items.append(item)
@@ -780,16 +754,16 @@ class Stack:
     def __contains__(self, item):
         return item in self.items
 
-    def __str__(self):                      # от вершины к основанию
+    def __str__(self):
         return " -> ".join(str(x) for x in self) or "(пусто)"
 
     def __repr__(self):
         return f"Stack({self.items})"
 
-    def __iter__(self):                     # от вершины
+    def __iter__(self):
         return reversed(self.items)
 
-    def __add__(self, other):               # новый стек, other сверху
+    def __add__(self, other):
         return Stack(self.items + other.items)
 
     def __eq__(self, other):
@@ -802,7 +776,7 @@ class Stack:
     def __bool__(self):
         return len(self.items) > 0
 
-    def __getitem__(self, i):               # индекс 0 — вершина
+    def __getitem__(self, i):
         return self.items[::-1][i]
 
 
@@ -852,9 +826,6 @@ def task8():
         print(f"Ошибка: {e}")
 
 
-# ============================================================
-# МЕНЮ
-# ============================================================
 def main():
     tasks = [task1, task2, task3, task4, task5, task6, task7, task8]
     while True:
